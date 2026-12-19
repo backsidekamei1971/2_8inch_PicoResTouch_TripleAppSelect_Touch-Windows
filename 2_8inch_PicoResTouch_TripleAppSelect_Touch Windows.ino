@@ -24,9 +24,9 @@ void setup(void) {
 void loop() {
   uint16_t x, y;
   tft.setRotation(3);
-  tft.fillRect(0,0,60,60,TFT_BLUE);
-  tft.fillRect(60,0,60,60,TFT_YELLOW);
-  tft.fillRect(120,0,60,60,TFT_RED);
+  tft.fillRoundRect(0,0,60,60,5,TFT_BLUE);
+  tft.fillRoundRect(60,0,60,60,5,TFT_YELLOW);
+  tft.fillRoundRect(120,0,60,60,5,TFT_RED);
   if (tft.getTouch(&x, &y)) {
     //tft.fillEllipse(x,y,10,10,TFT_BLACK);
     tft.fillRect(190,20,120,20,TFT_BLACK);
@@ -176,30 +176,30 @@ void loop() {
   if (190>=x  &&  x>=130 && y>=160 && y<=220){   //Touch Logikara
   //tft.fillRect(0,0,320,240,TFT_WHITE);
   if (appSelect==1 or appSelect==2 or jjj==0){
-    tft.fillRect(0,0,320,240,TFT_WHITE);
+    tft.fillRect(0,0,320,240,TFT_BLACK);
     jjj=1;
   }
   appSelect=3;
   }
   if (appSelect==3){
-  tft.drawLine(240, 70, 10, 70, TFT_BLACK);
-  tft.drawLine(240, 130, 10, 130, TFT_BLACK);
-  tft.drawLine(240, 230, 10, 230, TFT_BLACK);
-  tft.drawLine(240, 230, 240, 70, TFT_BLACK);
-  tft.drawLine(10, 230, 10, 70, TFT_BLACK);
-  tft.drawCircle(50,190,30,TFT_RED);
-  tft.fillRect(104,160,60,60,TFT_BLACK);
+  tft.drawLine(240, 70, 10, 70, TFT_WHITE);
+  tft.drawLine(240, 130, 10, 130, TFT_WHITE);
+  tft.drawLine(240, 230, 10, 230, TFT_WHITE);
+  tft.drawLine(240, 230, 240, 70, TFT_WHITE);
+  tft.drawLine(10, 230, 10, 70, TFT_WHITE);
+  tft.drawCircle(50,190,30,TFT_WHITE);
+  tft.fillRoundRect(104,160,60,60,5,TFT_BLUE);
   tft.setTextSize(2);
   tft.setTextColor(TFT_WHITE);
   tft.setCursor(122,192);
   tft.print("ON");
-  tft.fillRect(170,160,60,60,TFT_BLACK);
+  tft.fillRoundRect(170,160,60,60,5,TFT_YELLOW);
   tft.setTextSize(2);
-  tft.setTextColor(TFT_WHITE);
+  tft.setTextColor(TFT_BLACK);
   tft.setCursor(185,192);
   tft.print("OFF");
 
-  tft.fillRect(245,70,64,175,TFT_YELLOW);
+  tft.fillRoundRect(245,70,64,170,5,TFT_YELLOW);
   tft.fillRect(248,256-y,55,20,TFT_BLACK);
 
 
@@ -222,15 +222,17 @@ void loop() {
     //tft.fillRect(370,0,64,64,TFT_BLACK);
   }
     if (160>=x  &&  x>=100 && y<=130 && y>=30){ 
-    tft.fillRect(100,75,50,50,TFT_YELLOW);
+    tft.fillRoundRect(100,75,50,50,5,TFT_YELLOW);
     tft.fillCircle(50,190,30,TFT_YELLOW);
     }
     if (200>=x  &&  x>=160 && y<=130 && y>=30){ 
-    tft.fillRect(100,75,50,50,TFT_BLUE);
+    tft.fillRoundRect(100,75,50,50,5,TFT_BLUE);
     tft.fillCircle(50,190,30,TFT_BLUE);
     }
   }
 }
+
+
 
 
 
